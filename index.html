@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Adam! | Psychosocial Escape Room</title>
+<style>
+:root{--navy:#18243b;--blue:#526b91;--cream:#f7f3ea;--gold:#d9ad58;--mint:#b9d8c8;--rose:#d9a7a2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#18243b,#344b6a);color:#fff;min-height:100vh}
+main{max-width:900px;margin:auto;padding:24px 16px 50px}.panel{background:var(--cream);color:var(--navy);border-radius:22px;padding:28px;box-shadow:0 16px 40px #0004}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:var(--blue);font-weight:bold}
+h1{font-size:clamp(32px,7vw,58px);margin:8px 0;color:var(--navy)}h2{font-size:27px;margin:8px 0 14px}
+p{line-height:1.55}.subtitle{font-size:18px;color:#526078}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center}
+.illustration{background:#e7e1d5;border-radius:18px;min-height:210px;display:grid;place-items:center;font-size:100px}
+button{border:0;border-radius:12px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer;background:var(--navy);color:white}
+button.secondary{background:#dfe5ec;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+input{padding:13px;border:2px solid #cbd2db;border-radius:10px;font-size:16px;width:100%;margin:8px 0 14px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px;flex-wrap:wrap}
+.progress{height:9px;background:#dce1e7;border-radius:20px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;background:#648c79;width:0%;transition:.3s}
+.tag{background:#e5ebf2;color:#435a78;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.question{font-size:20px;font-weight:bold;line-height:1.4;margin:20px 0}
+.options{display:grid;gap:10px}.option{background:#fff;color:var(--navy);border:2px solid #d8dde4;text-align:left}.option:hover{border-color:var(--blue)}.option.correct{border-color:#4d8a69;background:#e7f2e9}.option.wrong{border-color:#bd6b66;background:#f7e9e7}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;background:#e8edf3;line-height:1.5;display:none}.feedback.good{background:#e4f0e6}.feedback.bad{background:#f5e8e5}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.small{font-size:13px;color:#66738a}.hidden{display:none!important}.clue{display:inline-block;background:#fff1c9;border:1px dashed #bd913a;border-radius:9px;padding:9px 13px;font-weight:bold;letter-spacing:3px;margin:10px 0}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.illustration{min-height:130px;font-size:75px}.panel{padding:21px}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><strong>🔐 PSYCHOSOCIAL DEVELOPMENT ESCAPE ROOM</strong></div><div class="tag" id="status">5 CHALLENGES</div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="panel" id="start">
+<div class="hero"><div><div class="kicker">Your mission starts here</div><h1>Save Adam!</h1><p class="subtitle">The first three years of Adam’s life are full of important developmental milestones. Solve five challenges to unlock the final door and help Adam continue his journey.</p><p><b>How to play:</b> Read each situation, choose the best answer, and collect a secret letter after every correct answer. You can retry if you choose incorrectly.</p><button onclick="begin()">Start the mission →</button></div><div class="illustration">🧸🔐</div></div>
+<p class="small">Best played together during your online presentation. Ask classmates to answer aloud or in the meeting chat.</p>
+</section>
+<section class="panel hidden" id="game">
+<div class="top"><span class="tag" id="round">CHALLENGE 1 OF 5</span><span class="tag" id="topic">THEORIES</span></div>
+<h2 id="title"></h2><p id="story"></p><div class="question" id="question"></div>
+<div class="options" id="options"></div><div class="feedback" id="feedback" role="status"></div>
+<div class="footer"><span class="small" id="hint">Choose one answer to unlock the clue.</span><button id="next" class="hidden" onclick="next()">Continue →</button></div>
+</section>
+<section class="panel hidden" id="finish">
+<div class="kicker">Mission accomplished</div><h1>🎉 You saved Adam!</h1><p class="subtitle">You unlocked all five stages of Adam’s psychosocial development journey.</p>
+<h2>Your secret code</h2><div class="clue" id="finalcode">GROWTH</div>
+<p>Remember: children's development is shaped by relationships, experiences, temperament, play, and the support they receive. Early observation and appropriate intervention can make a meaningful difference.</p>
+<button onclick="restart()">Play again ↻</button>
+</section>
+</main>
+<script>
+const levels=[
+{topic:"THEORIES",title:"The First Bond",story:"Adam is 10 months old. He becomes upset when his caregiver leaves, and feels comforted when the caregiver returns.",question:"Which Erikson stage is most relevant to this age?",options:["Trust vs. Mistrust","Autonomy vs. Shame and Doubt","Initiative vs. Guilt"],answer:0,explain:"Correct! During infancy, consistent and responsive caregiving helps the child develop trust. This is Erikson’s Trust vs. Mistrust stage.",letter:"G"},
+{topic:"MILESTONES & LANGUAGE",title:"A New Way to Communicate",story:"Adam is around 9 months old. During play, he looks between a toy and his caregiver and reaches toward the toy to share interest.",question:"Which early communication skill does this situation best illustrate?",options:["Joint attention","Parallel play","Self-regulation"],answer:0,explain:"Correct! Joint attention involves sharing focus on an object or event with another person. It supports early social communication and language learning.",letter:"R"},
+{topic:"TEMPERAMENT",title:"Getting Used to Something New",story:"At nursery, Adam watches a new activity from a distance. He needs extra time before joining, but gradually becomes comfortable.",question:"Which Thomas and Chess temperament profile best fits this description?",options:["Easy","Difficult","Slow-to-warm-up"],answer:2,explain:"Correct! A slow-to-warm-up child may be cautious at first and needs time to adapt to unfamiliar people or situations.",letter:"O"},
+{topic:"PLAY & SOCIAL DEVELOPMENT",title:"Playtime at Nursery",story:"Adam and another toddler sit beside each other, each playing with their own set of blocks. They are near one another but are not yet playing together.",question:"What type of play is this?",options:["Pretend play","Parallel play","Interactive play"],answer:1,explain:"Correct! In parallel play, children play alongside one another, often with similar toys, without direct interaction.",letter:"W"},
+{topic:"RED FLAGS & INTERVENTION",title:"Noticing the Signs",story:"At 20 months, Adam rarely points to share interest, rarely imitates others, and shows limited social interaction.",question:"What is the most appropriate next step?",options:["Ignore the signs and wait without monitoring","Make a diagnosis based on these signs alone","Discuss concerns and arrange appropriate developmental screening or assessment"],answer:2,explain:"Correct! These observations may warrant developmental screening and further assessment. Red flags are not a diagnosis; consider the whole developmental picture.",letter:"T"}
+];
+let current=0,letters=[];
+function begin(){document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){let x=levels[current];document.getElementById('round').textContent=`CHALLENGE ${current+1} OF ${levels.length}`;document.getElementById('topic').textContent=x.topic;document.getElementById('title').textContent=x.title;document.getElementById('story').textContent=x.story;document.getElementById('question').textContent=x.question;document.getElementById('bar').style.width=(current/levels.length*100)+'%';document.getElementById('status').textContent=`${current+1} / ${levels.length}`;let opts=document.getElementById('options');opts.innerHTML='';x.options.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>choose(i,b);opts.appendChild(b)});let f=document.getElementById('feedback');f.style.display='none';f.className='feedback';document.getElementById('next').classList.add('hidden');document.getElementById('hint').textContent='Choose one answer to unlock the clue.'}
+function choose(i,btn){let x=levels[current],f=document.getElementById('feedback');if(i===x.answer){[...document.querySelectorAll('.option')].forEach(b=>b.disabled=true);btn.classList.add('correct');letters.push(x.letter);f.className='feedback good';f.innerHTML='<b>🔓 Correct! The lock is open.</b><br>'+x.explain+'<br><span class="clue">SECRET LETTER: '+x.letter+'</span>';f.style.display='block';document.getElementById('next').classList.remove('hidden');document.getElementById('hint').textContent='You earned a secret letter!'}else{btn.classList.add('wrong');f.className='feedback bad';f.innerHTML='<b>Not quite! Try again.</b><br>Think about the child’s age and behavior. You can choose another answer.';f.style.display='block';}}
+function next(){current++;if(current<levels.length){render()}else{document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');document.getElementById('bar').style.width='100%';document.getElementById('status').textContent='UNLOCKED';document.getElementById('finalcode').textContent=letters.join('')}}
+function restart(){current=0;letters=[];document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+</script></body></html>
